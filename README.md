@@ -384,6 +384,8 @@ Gained technical exposure to metro railway operations, control systems, electric
 
 ### VLSI Design Intern | Maven Silicon
 
+**December 2025 - January 2026** · Bengaluru, India
+
 Completed VLSI internship project work focused on RTL design, simulation, and AMBA bus-protocol interfacing.
 
 - Designed and simulated Verilog modules for an AHB–APB bridge.
