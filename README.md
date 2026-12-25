@@ -36,7 +36,7 @@
 
 I'm **Darshan N S**, an Electrical & Electronics Engineering student interested in **digital VLSI, RTL design, computer architecture, FPGA implementation, embedded systems, and applied machine learning**.
 
-I enjoy developing engineering systems across hardware and software — from Verilog-based processors and a multi-core SIMT GPU to machine-learning tools for EV power-electronics analysis. My work includes modular RTL development, testbench creation, ModelSim verification, FPGA synthesis, and building software interfaces for engineering applications.
+I enjoy developing engineering systems across hardware and software — from Verilog-based processors and a multi-core SIMT GPU to RTL-to-GDSII implementation, embedded IoT monitoring, and machine-learning tools for EV power-electronics analysis. My work includes modular RTL development, testbench creation, ModelSim verification, FPGA synthesis, ASIC physical-design flows, and hardware–software integration.
 
 My current technical interests include:
 
@@ -95,6 +95,8 @@ My current technical interests include:
 <p>
 <img src="https://skillicons.dev/icons?i=arduino" alt="Arduino" />
 <img src="https://img.shields.io/badge/Raspberry%20Pi-Embedded%20Linux-C51A4A?style=for-the-badge&logo=raspberrypi&logoColor=white" alt="Raspberry Pi" />
+<img src="https://img.shields.io/badge/GPS-NEO--6M-4F46E5?style=for-the-badge" alt="NEO-6M GPS" />
+<img src="https://img.shields.io/badge/GSM-SIM800L%20%7C%20SIM900A-6D28D9?style=for-the-badge" alt="SIM800L and SIM900A GSM modules" />
 </p>
 
 ## EDA, Simulation & Developer Tools
@@ -106,6 +108,10 @@ My current technical interests include:
 <p>
 <img src="https://img.shields.io/badge/ModelSim-RTL%20Simulation-1565C0?style=for-the-badge" alt="ModelSim" />
 <img src="https://img.shields.io/badge/Intel%20Quartus%20Prime-FPGA%20Design-5C2D91?style=for-the-badge" alt="Intel Quartus Prime" />
+<img src="https://img.shields.io/badge/OpenLane-RTL--to--GDSII-6D28D9?style=for-the-badge" alt="OpenLane" />
+<img src="https://img.shields.io/badge/Yosys-Logic%20Synthesis-7C3AED?style=for-the-badge" alt="Yosys" />
+<img src="https://img.shields.io/badge/Magic%20%7C%20Netgen-DRC%20%26%20LVS-4F46E5?style=for-the-badge" alt="Magic and Netgen" />
+<img src="https://img.shields.io/badge/SKY130A-Open%20PDK-4338CA?style=for-the-badge" alt="SKY130A PDK" />
 <img src="https://img.shields.io/badge/MATLAB%20%7C%20Simulink-Modeling%20%26%20Simulation-orange?style=for-the-badge" alt="MATLAB and Simulink" />
 </p>
 
@@ -118,10 +124,12 @@ My current technical interests include:
 | Digital Design & RTL | Datapaths, control logic, FSMs, modular hardware | Verilog, SystemVerilog |
 | Functional Verification | Testbench development, simulation, waveform analysis | ModelSim |
 | FPGA Design | Synthesis, fitting, implementation reports, timing analysis | Intel Quartus Prime |
+| ASIC Physical Design | RTL-to-GDSII flow, floorplanning, placement, CTS, routing, DRC/LVS | OpenLane, Yosys, Magic, Netgen, SKY130A |
 | Computer Architecture | RV32I processor, SIMT execution, multi-SM organization | Verilog, SystemVerilog |
 | Machine Learning | Regression, model comparison, tuning, feature analysis | Python, scikit-learn, XGBoost |
 | Power Electronics | PFC interleaved boost converter simulation and analysis | MATLAB, Simulink |
 | Embedded AI | Emotion recognition, gesture detection, robotics integration | TensorFlow, OpenCV, MediaPipe, Raspberry Pi, Arduino |
+| Embedded IoT | Heart-rate sensing, GPS positioning, GSM-based emergency messaging | Arduino Uno, NEO-6M, SIM800L/SIM900A, TinyGPS++, SoftwareSerial |
 | Full-Stack Development | Interactive engineering dashboards and prediction workflows | React, TypeScript, Flask |
 
 ---
@@ -223,6 +231,37 @@ A 32-bit single-cycle processor based on the **RV32I instruction set architectur
 ---
 
 <details>
+<summary><strong>🔧 UART RTL-to-GDSII Implementation (SKY130A)</strong></summary>
+
+### Overview
+
+An **8-bit, full-duplex UART** designed in Verilog and taken through an open-source ASIC implementation flow, from RTL simulation and logic synthesis to physical layout generation using the **SKY130A** process design kit.
+
+| Category | Details |
+|:--|:--|
+| Stack | Verilog HDL • ModelSim • Yosys • OpenLane • Magic • Netgen |
+| Design | 8-bit full-duplex UART transmitter and receiver |
+| RTL Blocks | UART top module • TX • RX • baud-rate generator |
+| Technology | SKY130A PDK |
+| Physical-Design Flow | Floorplanning • placement • clock-tree synthesis • routing |
+| Physical Verification | DRC using Magic • LVS using Netgen |
+| Result | Final GDSII layout generated; RTL simulation, synthesis, DRC and LVS documented as completed |
+| Repository | [UART-RTL-to-GDSII-Implementation](https://github.com/bangre-16/UART-RTL-to-GDSII-Implementation) |
+
+### Key Highlights
+
+- Implemented an 8-bit UART with full-duplex transmit and receive paths.
+- Verified RTL functionality using ModelSim.
+- Performed logic synthesis using Yosys.
+- Used OpenLane with the SKY130A PDK for the RTL-to-GDSII implementation flow.
+- Completed floorplanning, placement, clock-tree synthesis, and routing, as documented in the project repository.
+- Documented DRC and LVS verification using Magic and Netgen, with final GDSII layout generation.
+
+</details>
+
+---
+
+<details>
 <summary><strong>🤖 AI Emotional Companion & Smart Medication Assistant</strong></summary>
 
 ### Overview
@@ -246,6 +285,34 @@ An AI-enabled healthcare companion robot designed to support emotional interacti
 - Used MediaPipe hand tracking for touch-free medicine-intake confirmation; it is separate from the emotion-recognition model.
 - Integrated Twilio messaging for caregiver alerts when medication is missed.
 - Used Raspberry Pi 4B for main processing and Arduino Uno for movement and obstacle-avoidance control.
+
+</details>
+
+---
+
+<details>
+<summary><strong>🪖 Soldier Health Monitoring & Position Tracking System</strong></summary>
+
+### Overview
+
+A collaborative Arduino-based embedded IoT project that monitors a soldier's heart rate and tracks GPS location. When the measured heart rate crosses predefined safety limits, the system uses a GSM module to send an emergency SMS containing the health reading and a Google Maps location link.
+
+| Category | Details |
+|:--|:--|
+| Stack | Embedded C • Arduino IDE • TinyGPS++ • SoftwareSerial |
+| Controller | Arduino Uno |
+| Sensors & Modules | Heartbeat sensor • NEO-6M GPS • SIM800L/SIM900A GSM |
+| Monitoring | Heart-rate measurement and GPS latitude/longitude acquisition |
+| Alert Mechanism | Emergency SMS with heart-rate information and Google Maps location link |
+| Repository | [Soldier-Health-Monitoring-and-Position-Tracking-System](https://github.com/bangre-16/Soldier-Health-Monitoring-and-Position-Tracking-System) |
+
+### Key Highlights
+
+- Reads heart-rate data from a heartbeat sensor using the Arduino Uno.
+- Acquires geographic coordinates from the NEO-6M GPS module.
+- Checks the measured heart rate against predefined safety limits.
+- Sends an emergency SMS through the GSM module when an abnormal condition is detected.
+- Includes the current location as a Google Maps link in the alert message.
 
 </details>
 
@@ -277,7 +344,7 @@ A Verilog RTL project developed during VLSI internship work to bridge communicat
 ---
 
 <details>
-<summary><strong>📡 UART Transmitter & Receiver</strong></summary>
+<summary><strong>📡 UART Transmitter & Receiver (RTL Design)</strong></summary>
 
 ### Overview
 
@@ -419,7 +486,9 @@ Learning:
 
 Building:
   - RTL-Based Processor and Accelerator Architectures
+  - RTL-to-GDSII ASIC Implementation Projects
   - Machine-Learning Tools for EV Power-Electronics Analysis
+  - Sensor-Based Embedded IoT Systems
   - AI-Enabled Embedded Applications
 
 Exploring:
